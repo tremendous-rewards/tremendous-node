@@ -475,7 +475,7 @@ export interface CreateConnectedOrganizationMemberRequest {
      */
     'external_email'?: string;
     /**
-     * Role ID to assign within the organization. Required when the connected organization is already linked to a Tremendous organization, and the customer\'s authorization must include the `team_management` scope. Omit this field when the connected organization is not linked yet. 
+     * The role ID to assign to the member within the organization. Only applicable when the connected organization is already linked to an existing Tremendous organization. 
      */
     'role'?: string;
 }
@@ -6941,7 +6941,7 @@ export class CampaignsApi extends BaseAPI {
 export const ConnectedOrganizationMembersApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Create a connected organization member.  When the connected organization is already linked to a Tremendous organization, `role` is required and the customer\'s authorization must include the `team_management` scope. 
+         * Create a connected organization member. 
          * @summary Create connected organization member
          * @param {CreateConnectedOrganizationMemberRequest} createConnectedOrganizationMemberRequest Connected organization member to create
          * @param {*} [options] Override http request option.
@@ -7159,7 +7159,7 @@ export const ConnectedOrganizationMembersApiFp = function(configuration?: Config
     const localVarAxiosParamCreator = ConnectedOrganizationMembersApiAxiosParamCreator(configuration)
     return {
         /**
-         * Create a connected organization member.  When the connected organization is already linked to a Tremendous organization, `role` is required and the customer\'s authorization must include the `team_management` scope. 
+         * Create a connected organization member. 
          * @summary Create connected organization member
          * @param {CreateConnectedOrganizationMemberRequest} createConnectedOrganizationMemberRequest Connected organization member to create
          * @param {*} [options] Override http request option.
@@ -7236,7 +7236,7 @@ export const ConnectedOrganizationMembersApiFactory = function (configuration?: 
     const localVarFp = ConnectedOrganizationMembersApiFp(configuration)
     return {
         /**
-         * Create a connected organization member.  When the connected organization is already linked to a Tremendous organization, `role` is required and the customer\'s authorization must include the `team_management` scope. 
+         * Create a connected organization member. 
          * @summary Create connected organization member
          * @param {CreateConnectedOrganizationMemberRequest} createConnectedOrganizationMemberRequest Connected organization member to create
          * @param {*} [options] Override http request option.
@@ -7296,7 +7296,7 @@ export const ConnectedOrganizationMembersApiFactory = function (configuration?: 
  */
 export class ConnectedOrganizationMembersApi extends BaseAPI {
     /**
-     * Create a connected organization member.  When the connected organization is already linked to a Tremendous organization, `role` is required and the customer\'s authorization must include the `team_management` scope. 
+     * Create a connected organization member. 
      * @summary Create connected organization member
      * @param {CreateConnectedOrganizationMemberRequest} createConnectedOrganizationMemberRequest Connected organization member to create
      * @param {*} [options] Override http request option.
