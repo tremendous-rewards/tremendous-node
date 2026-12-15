@@ -4376,7 +4376,7 @@ export interface ListTopups200ResponseTopupsInner {
      */
     'funding_source_id'?: string;
     /**
-     * Status of the topup  <table>   <thead>     <tr>       <th>Status</th>       <th>Description</th>     </tr>   </thead>   <tbody>     <tr>       <td><code>created</code></td>       <td>The topup is processing (and may be under review).</td>     </tr>     <tr>       <td><code>partially_credited</code></td>       <td>Some funds have been credited to the balance. The remainder will be credited by <code>expected_settlement_at</code>.</td>     </tr>     <tr>       <td><code>fully_credited</code></td>       <td>All funds have been added to the balance.</td>     </tr>     <tr>       <td><code>reversed</code></td>       <td>The topup was credited, but then reversed due to a chargeback or ACH return.</td>     </tr>     <tr>       <td><code>rejected</code></td>       <td>The topup was rejected by an admin.</td>     </tr>   </tbody> </table> 
+     * Status of the topup  <table>   <thead>     <tr>       <th>Status</th>       <th>Description</th>     </tr>   </thead>   <tbody>     <tr>       <td><code>created</code></td>       <td>The topup is processing (and may be under review).</td>     </tr>     <tr>       <td><code>partially_credited</code></td>       <td>Some funds have been credited to the balance. The remainder will be credited by <code>expected_settlement_at</code>.</td>     </tr>     <tr>       <td><code>fully_credited</code></td>       <td>All funds have been added to the balance.</td>     </tr>     <tr>       <td><code>reversed</code></td>       <td>The topup was credited, but then reversed due to a chargeback or ACH return.</td>     </tr>     <tr>       <td><code>failed</code></td>       <td>The topup failed before any funds were credited to the balance, for example a declined credit card charge. Declines are final and aren\'t charged again. To try again, create a new topup with a new idempotency key.</td>     </tr>     <tr>       <td><code>rejected</code></td>       <td>The topup was rejected by an admin.</td>     </tr>   </tbody> </table> 
      */
     'status'?: string;
     /**
@@ -4392,19 +4392,27 @@ export interface ListTopups200ResponseTopupsInner {
      */
     'rejected_at'?: string | null;
     /**
-     * Timestamp indicating when the topup was reversed.
+     * Timestamp indicating when the topup was reversed. Until February 14, 2027, it\'s also set on `failed` topups.
      */
     'reversed_at'?: string | null;
     /**
-     * A sentence explaining why the topup was reversed.
+     * A sentence explaining why the topup was reversed. Until February 14, 2027, it\'s also set on `failed` topups.
      */
     'reversed_reason'?: string | null;
+    /**
+     * Timestamp indicating when the topup failed without crediting any funds to the balance.
+     */
+    'failed_at'?: string | null;
+    /**
+     * A sentence explaining why the topup failed.
+     */
+    'failed_reason'?: string | null;
     /**
      * Idempotency key to prevent duplicate requests.
      */
     'idempotency_key'?: string | null;
     /**
-     * Amount credited to the balance immediately. Equals `amount` for non-ACH topups or ACH debits fully within instant funding limits. Can be 0 if nothing was credited instantly.
+     * Amount credited to the balance immediately. For ACH topups held for settlement, it\'s the portion credited right away. For other topups it equals `amount`, and stays that way if the topup is later `reversed`. 0 for `failed` and `rejected` topups, since nothing was credited.
      */
     'instant_credit_amount'?: number;
     /**
@@ -6264,7 +6272,7 @@ export interface Topup {
      */
     'funding_source_id'?: string;
     /**
-     * Status of the topup  <table>   <thead>     <tr>       <th>Status</th>       <th>Description</th>     </tr>   </thead>   <tbody>     <tr>       <td><code>created</code></td>       <td>The topup is processing (and may be under review).</td>     </tr>     <tr>       <td><code>partially_credited</code></td>       <td>Some funds have been credited to the balance. The remainder will be credited by <code>expected_settlement_at</code>.</td>     </tr>     <tr>       <td><code>fully_credited</code></td>       <td>All funds have been added to the balance.</td>     </tr>     <tr>       <td><code>reversed</code></td>       <td>The topup was credited, but then reversed due to a chargeback or ACH return.</td>     </tr>     <tr>       <td><code>rejected</code></td>       <td>The topup was rejected by an admin.</td>     </tr>   </tbody> </table> 
+     * Status of the topup  <table>   <thead>     <tr>       <th>Status</th>       <th>Description</th>     </tr>   </thead>   <tbody>     <tr>       <td><code>created</code></td>       <td>The topup is processing (and may be under review).</td>     </tr>     <tr>       <td><code>partially_credited</code></td>       <td>Some funds have been credited to the balance. The remainder will be credited by <code>expected_settlement_at</code>.</td>     </tr>     <tr>       <td><code>fully_credited</code></td>       <td>All funds have been added to the balance.</td>     </tr>     <tr>       <td><code>reversed</code></td>       <td>The topup was credited, but then reversed due to a chargeback or ACH return.</td>     </tr>     <tr>       <td><code>failed</code></td>       <td>The topup failed before any funds were credited to the balance, for example a declined credit card charge. Declines are final and aren\'t charged again. To try again, create a new topup with a new idempotency key.</td>     </tr>     <tr>       <td><code>rejected</code></td>       <td>The topup was rejected by an admin.</td>     </tr>   </tbody> </table> 
      */
     'status'?: string;
     /**
@@ -6280,19 +6288,27 @@ export interface Topup {
      */
     'rejected_at'?: string | null;
     /**
-     * Timestamp indicating when the topup was reversed.
+     * Timestamp indicating when the topup was reversed. Until February 14, 2027, it\'s also set on `failed` topups.
      */
     'reversed_at'?: string | null;
     /**
-     * A sentence explaining why the topup was reversed.
+     * A sentence explaining why the topup was reversed. Until February 14, 2027, it\'s also set on `failed` topups.
      */
     'reversed_reason'?: string | null;
+    /**
+     * Timestamp indicating when the topup failed without crediting any funds to the balance.
+     */
+    'failed_at'?: string | null;
+    /**
+     * A sentence explaining why the topup failed.
+     */
+    'failed_reason'?: string | null;
     /**
      * Idempotency key to prevent duplicate requests.
      */
     'idempotency_key'?: string | null;
     /**
-     * Amount credited to the balance immediately. Equals `amount` for non-ACH topups or ACH debits fully within instant funding limits. Can be 0 if nothing was credited instantly.
+     * Amount credited to the balance immediately. For ACH topups held for settlement, it\'s the portion credited right away. For other topups it equals `amount`, and stays that way if the topup is later `reversed`. 0 for `failed` and `rejected` topups, since nothing was credited.
      */
     'instant_credit_amount'?: number;
     /**
