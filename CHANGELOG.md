@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.2.0](https://github.com/tremendous-rewards/tremendous-node/compare/tremendous-v6.1.0...tremendous-v6.2.0) (2026-12-16)
+
+
+### Features
+
+* add `failed_at` and `failed_reason` to Topup ([5ad68ef](https://github.com/tremendous-rewards/tremendous-node/commit/5ad68efee5a5049fbe80cda022a7364633f63b0c))
+* add `failed` status to Topup ([5ad68ef](https://github.com/tremendous-rewards/tremendous-node/commit/5ad68efee5a5049fbe80cda022a7364633f63b0c))
+
 ## [6.1.0](https://github.com/tremendous-rewards/tremendous-node/compare/tremendous-v6.0.0...tremendous-v6.1.0) (2026-11-25)
 
 
