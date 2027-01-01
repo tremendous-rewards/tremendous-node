@@ -3358,12 +3358,12 @@ export interface ListFundingSources200ResponseFundingSourcesInnerMeta {
      */
     'interval'?: string | null;
     /**
-     * **Deprecated: Use `days_of_week` instead.**  **Only available when `method` is set to `invoice` and `invoice_type` is `commercial`.**  Day of the week when commercial invoices are generated (\"0\"=Sunday, \"1\"=Monday, etc.). Accounts with weekly commercial invoicing can have invoices generated on one or two days of the week. Returns the scheduled day when there is one day, and an empty string when there are two days and for non-weekly / pro forma invoices. 
+     * **Deprecated: Use `days_of_week` instead.**  **Only available when `method` is set to `invoice` and `invoice_type` is `commercial`.**  Day of the week when commercial invoices are generated (\"0\"=Sunday, \"1\"=Monday, etc.). Accounts with weekly commercial invoicing can have invoices generated on one to five days of the week. Returns the scheduled day when there is one day, and an empty string when there are multiple days and for non-weekly / pro forma invoices. 
      * @deprecated
      */
     'day_of_week'?: string | null;
     /**
-     * **Only available when `method` is set to `invoice` and `invoice_type` is `commercial`.**  Days of the week when commercial invoices are generated (\"0\"=Sunday, \"1\"=Monday, etc.). Accounts with weekly commercial invoicing can have invoices generated on one or two days of the week. Returns an empty array for non-weekly and for pro forma invoices. 
+     * **Only available when `method` is set to `invoice` and `invoice_type` is `commercial`.**  Days of the week when commercial invoices are generated (\"0\"=Sunday, \"1\"=Monday, etc.). Accounts with weekly commercial invoicing can have invoices generated on one to five days of the week. Returns an empty array for non-weekly and for pro forma invoices. 
      */
     'days_of_week'?: Array<string>;
     /**
@@ -10862,7 +10862,7 @@ export const RewardsApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Generate a redemption link for the reward identified by the `id` in the URL 
+         * Generate a redemption link for the reward identified by the `id` in the URL.  Each organization can generate up to 10 links per day. Further requests fail with a `429` error until the limit resets at 00:00 UTC. [Learn more](https://developers.tremendous.com/docs/rate-limiting#daily-limit-on-generating-reward-links) 
          * @summary Generate a reward URL
          * @param {string} id ID of the reward
          * @param {*} [options] Override http request option.
@@ -11045,7 +11045,7 @@ export const RewardsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Generate a redemption link for the reward identified by the `id` in the URL 
+         * Generate a redemption link for the reward identified by the `id` in the URL.  Each organization can generate up to 10 links per day. Further requests fail with a `429` error until the limit resets at 00:00 UTC. [Learn more](https://developers.tremendous.com/docs/rate-limiting#daily-limit-on-generating-reward-links) 
          * @summary Generate a reward URL
          * @param {string} id ID of the reward
          * @param {*} [options] Override http request option.
@@ -11118,7 +11118,7 @@ export const RewardsApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.cancelReward(id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Generate a redemption link for the reward identified by the `id` in the URL 
+         * Generate a redemption link for the reward identified by the `id` in the URL.  Each organization can generate up to 10 links per day. Further requests fail with a `429` error until the limit resets at 00:00 UTC. [Learn more](https://developers.tremendous.com/docs/rate-limiting#daily-limit-on-generating-reward-links) 
          * @summary Generate a reward URL
          * @param {string} id ID of the reward
          * @param {*} [options] Override http request option.
@@ -11178,7 +11178,7 @@ export class RewardsApi extends BaseAPI {
     }
 
     /**
-     * Generate a redemption link for the reward identified by the `id` in the URL 
+     * Generate a redemption link for the reward identified by the `id` in the URL.  Each organization can generate up to 10 links per day. Further requests fail with a `429` error until the limit resets at 00:00 UTC. [Learn more](https://developers.tremendous.com/docs/rate-limiting#daily-limit-on-generating-reward-links) 
      * @summary Generate a reward URL
      * @param {string} id ID of the reward
      * @param {*} [options] Override http request option.
